@@ -123,10 +123,10 @@ describe('blog posts', () => {
     expect(links).toEqual(DISPLAY.map(address));
   });
 
-  test('the graduation post links to the thesis and shows its three photos', async () => {
+  test('the graduation post links to the thesis hosted on the site and shows its three photos', async () => {
     await open(address('graduation'));
     expect(screen.getByRole('link', { name: /download the full thesis/ })).toHaveAttribute(
-      'href', 'https://amslaurea.unibo.it/id/eprint/39099/1/cridlig_nicolasivan_thesis.pdf');
+      'href', '/cridlig_nicolasivan_thesis.pdf');
     expect(screen.getAllByRole('img').map((img) => img.getAttribute('src'))).toEqual(
       ['/graduation-defense.jpg', '/graduation-crown.jpg', '/graduation-bbq.jpg']);
   });

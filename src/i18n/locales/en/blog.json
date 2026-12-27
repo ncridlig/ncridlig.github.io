@@ -168,9 +168,9 @@
       },
       {
         "type": "linkParagraph",
-        "text": "The thesis is titled \"Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video\". It is published in the University of Bologna's thesis archive: ",
+        "text": "The thesis is titled \"Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video\". You can read it in full here: ",
         "linkText": "download the full thesis (PDF)",
-        "linkUrl": "https://amslaurea.unibo.it/id/eprint/39099/1/cridlig_nicolasivan_thesis.pdf"
+        "linkUrl": "/cridlig_nicolasivan_thesis.pdf"
       },
       {
         "type": "heading",

@@ -168,9 +168,9 @@
       },
       {
         "type": "linkParagraph",
-        "text": "Le mémoire s'intitule « Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video ». Il est publié dans les archives des mémoires de l'Université de Bologne : ",
+        "text": "Le mémoire s'intitule « Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video ». Vous pouvez le lire en entier ici : ",
         "linkText": "télécharger le mémoire complet (PDF)",
-        "linkUrl": "https://amslaurea.unibo.it/id/eprint/39099/1/cridlig_nicolasivan_thesis.pdf"
+        "linkUrl": "/cridlig_nicolasivan_thesis.pdf"
       },
       {
         "type": "heading",
