@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { createBlogPost, POST_COUNT } from "../../editable-stuff/blog";
+import { createBlogPost, neighbours } from "../../editable-stuff/blog";
 
 const BlogPost = () => {
   const { t } = useTranslation();
   const { id } = useParams();
   const idx = Number(id);
-  const lastIndex = POST_COUNT - 1;
+  const { previous, next } = neighbours(idx);
 
   const post = useMemo(() => createBlogPost(idx, t), [idx, t]);
 
@@ -30,9 +30,9 @@ const BlogPost = () => {
 
           <nav className="d-flex justify-content-between align-items-center mt-5 pt-4 border-top">
             <div>
-              {idx > 0 && (
+              {previous !== null && (
                 <Link
-                  to={`${process.env.PUBLIC_URL}/blog/${idx - 1}`}
+                  to={`${process.env.PUBLIC_URL}/blog/${previous}`}
                   className="btn btn-outline-primary"
                 >
                   &larr; {t("common:blog.previous")}
@@ -43,9 +43,9 @@ const BlogPost = () => {
               {t("common:blog.allPosts")}
             </Link>
             <div>
-              {idx < lastIndex && (
+              {next !== null && (
                 <Link
-                  to={`${process.env.PUBLIC_URL}/blog/${idx + 1}`}
+                  to={`${process.env.PUBLIC_URL}/blog/${next}`}
                   className="btn btn-outline-primary"
                 >
                   {t("common:blog.next")} &rarr;

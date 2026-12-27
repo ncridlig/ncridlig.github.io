@@ -1,6 +1,11 @@
 import { BlogBuilder } from "../components/blog/BlogBuilder";
 
-const POST_KEYS = ["polly", "thesis", "f1tenth", "homeAssistant", "drone", "roscar", "sacmi"];
+// A post's position here is its address (/blog/<index>): only ever append, so that
+// existing links keep working.
+const POST_KEYS = ["polly", "thesis", "f1tenth", "homeAssistant", "drone", "roscar", "sacmi", "graduation"];
+
+// Order on the blog page and for Previous / Next: newest first.
+const DISPLAY_ORDER = ["graduation", "polly", "thesis", "f1tenth", "homeAssistant", "drone", "roscar", "sacmi"];
 
 let _idCounter = 0;
 const nextId = () => ++_idCounter;
@@ -42,8 +47,21 @@ function buildPost(key, t) {
 
 export const POST_COUNT = POST_KEYS.length;
 
+// Posts in display order, each with the index used in its address.
 export function createBlogPosts(t) {
-  return POST_KEYS.map((key) => buildPost(key, t));
+  return DISPLAY_ORDER.map((key) => {
+    const post = buildPost(key, t);
+    post.index = POST_KEYS.indexOf(key);
+    return post;
+  });
+}
+
+// Address indexes of the posts shown before and after this one, or null at either end.
+export function neighbours(index) {
+  const position = DISPLAY_ORDER.indexOf(POST_KEYS[index]);
+  const at = (p) => (p >= 0 && p < DISPLAY_ORDER.length ? POST_KEYS.indexOf(DISPLAY_ORDER[p]) : null);
+  if (position < 0) return { previous: null, next: null };
+  return { previous: at(position - 1), next: at(position + 1) };
 }
 
 export function createBlogPost(index, t) {
