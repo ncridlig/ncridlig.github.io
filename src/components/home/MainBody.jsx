@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Container from "react-bootstrap/Container";
 import Typist from 'react-typist-component';
 import { Jumbotron } from "./migration";
+import { about } from "../../editable-stuff/config.js";
 
 const MainBody = React.forwardRef(
   ({ gradient, title, profilePic, imgSize, resume, resumeFr, icons }, ref) => {
@@ -47,6 +48,9 @@ const MainBody = React.forwardRef(
                 className="border border-secondary rounded-circle img-fluid"
                 src={profilePic}
                 alt="Nicolas Cridlig"
+                width={about.imageWidth}
+                height={about.imageHeight}
+                fetchpriority="high"
                 style={{ maxWidth: Math.min(imgSize, 280), height: 'auto' }}
               />
             </div>
@@ -62,7 +66,6 @@ const MainBody = React.forwardRef(
                     target="_blank"
                     rel="noreferrer noopener"
                     role="button"
-                    aria-label={t('common:about.resumeAria')}
                   >
                     {t('common:about.curriculumVitae')}
                   </a>
@@ -73,7 +76,6 @@ const MainBody = React.forwardRef(
                       target="_blank"
                       rel="noreferrer noopener"
                       role="button"
-                      aria-label={t('common:about.cvFrancaisAria')}
                     >
                       {t('common:about.cvFrancais')}
                     </a>
