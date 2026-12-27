@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import axios from "axios";
+import { fetchJson } from "./fetchJson";
 import { Jumbotron } from "./migration";
 
 const pictureLinkRegex = new RegExp(
@@ -17,8 +17,8 @@ const AboutMe = ({ link, imgSize, resume, resumeFr }) => {
       const instaLink = "https://www.instagram.com/";
       const instaQuery = "/?__a=1";
       try {
-        const response = await axios.get(instaLink + link + instaQuery);
-        setProfilePicUrl(response.data.graphql.user.profile_pic_url_hd);
+        const data = await fetchJson(instaLink + link + instaQuery);
+        setProfilePicUrl(data.graphql.user.profile_pic_url_hd);
       } catch (error) {
         setShowPic(false);
         console.error(error.message);

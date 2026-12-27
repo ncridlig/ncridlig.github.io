@@ -4,7 +4,7 @@ import Container from "react-bootstrap/Container";
 import { Jumbotron } from "./migration";
 import Row from "react-bootstrap/Row";
 import ProjectCard from "./ProjectCard";
-import axios from "axios";
+import { fetchJson } from "./fetchJson";
 
 const dummyProject = {
   name: null,
@@ -24,13 +24,13 @@ const Project = ({ username, length, specfic }) => {
     try {
       const allReposAPI = `${API}/users/${username}/repos?sort=updated&direction=desc`;
       const specficReposAPI = `${API}/repos/${username}`;
-      const response = await axios.get(allReposAPI);
-      const repoList = [...response.data.slice(0, length)];
+      const repos = await fetchJson(allReposAPI);
+      const repoList = [...repos.slice(0, length)];
 
       if (specfic.length > 0) {
         const specifics = await Promise.all(
           specfic.map((repoName) =>
-            axios.get(`${specficReposAPI}/${repoName}`).then((r) => r.data)
+            fetchJson(`${specficReposAPI}/${repoName}`)
           )
         );
         repoList.push(...specifics);
