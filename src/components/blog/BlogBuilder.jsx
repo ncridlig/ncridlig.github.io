@@ -14,7 +14,7 @@ class BlogBuilder {
       <div key={id} className="text-center my-4">
         <img
           src={imageSrc}
-          alt="Blog"
+          alt={this.title}
           className="img-fluid rounded border border-info border-3 p-2 shadow-sm"
           style={{ maxWidth: "720px" }}
         />
@@ -35,17 +35,17 @@ class BlogBuilder {
   addHeading = (id, text) => {
     this.list.push(
       <Fragment key={id}>
-        <h1>{text}</h1>
+        <h2 className="h1">{text}</h2>
         <hr />
       </Fragment>
     );
     return this;
   };
 
-  addFooter = (id, date) => {
+  addFooter = (id, date, label) => {
     this.list.push(
       <footer key={id} className="text-muted text-center mt-5">
-        <p>Written on: {date}</p>
+        <p>{label} {date}</p>
       </footer>
     );
     return this;

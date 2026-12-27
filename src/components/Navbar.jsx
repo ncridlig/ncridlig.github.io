@@ -4,7 +4,7 @@ import { useScrollPosition } from "../hooks/useScrollPosition";
 import useResizeObserver from "../hooks/useResizeObserver";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
-import { mainBody, about, repos, skills, blog } from "../editable-stuff/config.js";
+import { mainBody, repos, skills, blog } from "../editable-stuff/config.js";
 import { NavLink } from "./home/migration";
 
 const Navigation = React.forwardRef((props, ref) => {
@@ -34,8 +34,9 @@ const Navigation = React.forwardRef((props, ref) => {
       : setIsTop(true);
   }, [navBottom, navbarDimensions, ref, scrollPosition]);
 
+  const otherLang = i18n.language === "fr" ? "en" : "fr";
   const toggleLang = () => {
-    i18n.changeLanguage(i18n.language === "fr" ? "en" : "fr");
+    i18n.changeLanguage(otherLang);
   };
 
   const closeMenu = () => setExpanded(false);
@@ -89,9 +90,16 @@ const Navigation = React.forwardRef((props, ref) => {
               {t('common:nav.blog')}
             </NavLink>
           )}
-          <Nav.Link className="nav-item" onClick={toggleLang} style={{ cursor: "pointer" }}>
+          <Nav.Link
+            as="button"
+            type="button"
+            className="nav-item border-0 bg-transparent text-start"
+            onClick={toggleLang}
+            lang={otherLang}
+            aria-label={t('common:nav.switchLanguage')}
+          >
             <span className="badge bg-secondary">
-              {i18n.language === "fr" ? "EN" : "FR"}
+              {otherLang.toUpperCase()}
             </span>
           </Nav.Link>
         </Nav>

@@ -9,6 +9,12 @@ import frCommon from "./locales/fr/common.json";
 import frHome from "./locales/fr/home.json";
 import frBlog from "./locales/fr/blog.json";
 
+// Keep <html lang> in step with the displayed language; registered before init
+// so that the initial detection is covered too.
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = lng;
+});
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -26,6 +32,8 @@ i18n
       },
     },
     fallbackLng: "en",
+    // Reduces regional codes ("fr-FR", "en-US") to the languages we ship.
+    supportedLngs: ["en", "fr"],
     defaultNS: "common",
     interpolation: {
       escapeValue: false,

@@ -7,7 +7,7 @@
   "skillsHeading": "Skills",
   "blogHeading": "Blog",
   "getInTouchHeading": "Get In Touch",
-  "getInTouchMessage": "I'm currently looking for full-time Artificial Intelligence opportunities! If you know of any positions available, if you have any questions, or if you just want to say hi, please feel free to email me at",
+  "getInTouchMessage": "I'm always searching for full-time Artificial Intelligence opportunities! If you know of any positions available, if you have any questions, or if you just want to say hi, please feel free to email me at",
   "skills": [
     { "name": "French", "value": "Native" },
     { "name": "English", "value": "Native" },
@@ -29,7 +29,7 @@
       "date": "June 2022 – August 2022"
     },
     {
-      "role": "IT Supervisor at Scripps Institute of Oceanography",
+      "role": "IT Supervisor at Scripps Institution of Oceanography",
       "date": "October 2019 – December 2022"
     },
     {
