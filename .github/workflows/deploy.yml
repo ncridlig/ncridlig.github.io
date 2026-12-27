@@ -8,22 +8,28 @@ on:
     types: [completed]
   workflow_dispatch:
 
+permissions: {}
+
+# One deployment at a time. A run that will be skipped (failed CV compilation) gets its
+# own group, so that it cannot displace a real deployment waiting in the queue.
+concurrency:
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && github.run_id || 'pages' }}
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
+  # Runs third-party npm code, hence without Pages or OIDC rights.
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     permissions:
       contents: read
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -38,11 +44,25 @@ jobs:
       - name: Copy index.html to 404.html (SPA routing)
         run: cp build/index.html build/404.html
 
-      - uses: actions/configure-pages@v4
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/configure-pages@v4
 
       - id: deployment
         uses: actions/deploy-pages@v4
