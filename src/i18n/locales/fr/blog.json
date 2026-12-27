@@ -129,7 +129,7 @@
       { "type": "paragraph", "text": "Faire tourner sa propre infrastructure signifie que vous êtes responsable quand les choses cassent. Mes emplois de premier cycle — superviseur IT au Scripps Institution of Oceanography, où je gérais des serveurs réseau fibre optique 10 Gb — m'ont appris que les bonnes sauvegardes ne sont pas optionnelles. Mon serveur exécute des sauvegardes nocturnes automatisées vers un NAS avec des snapshots versionnés. Les photos Immich, les configurations Home Assistant, les métadonnées Jellyfin — tout est sauvegardé, tout est restaurable. J'ai eu des disques qui ont lâché. Je n'ai jamais perdu de données. Ce n'est pas de la chance." },
       { "type": "paragraph", "text": "Ce qui a commencé en 2019 comme un Raspberry Pi sous Home Assistant est devenu un stack auto-hébergé complet : Home Assistant pour l'automatisation, Immich pour les photos, Jellyfin pour les médias, WireGuard pour le VPN, ESPHome pour les appareils personnalisés, et un Coral TPU pour l'inférence ML embarquée. Tout tourne en local. Rien ne nécessite d'abonnement cloud. Et il reste encore de la place sur le serveur pour un certain perroquet vert émeraude." }
     ],
-    "footer": "13 mai 2026"
+    "footer": "29 mars 2025"
   },
   "thesis": {
     "title": "Mon Mémoire de Master : L'IA Qui Vous Regarde Vous Entraîner",

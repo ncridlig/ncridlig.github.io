@@ -108,10 +108,12 @@ describe('blog posts', () => {
   });
 
   test.each([
-    ['en', 'Written on: May 12, 2026'],
-    ['fr', 'Écrit le : 12 mai 2026'],
-  ])('publication date label is translated (%s)', async (lng, text) => {
-    await open(`/blog/0?lng=${lng}`);
+    ['en', 0, 'Written on: May 12, 2026'],
+    ['fr', 0, 'Écrit le : 12 mai 2026'],
+    ['en', 3, 'Written on: March 29, 2025'],
+    ['fr', 3, 'Écrit le : 29 mars 2025'],
+  ])('publication date and its label are translated (%s, post %i)', async (lng, id, text) => {
+    await open(`/blog/${id}?lng=${lng}`);
     expect(screen.getByText(text)).toBeInTheDocument();
   });
 
