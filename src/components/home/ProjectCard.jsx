@@ -140,7 +140,7 @@ const CardFooter = ({ star_count, repo_url, pushed_at }) => {
         rel="noopener noreferrer"
         className="text-dark text-decoration-none"
       >
-        <span className="text-dark card-link mr-4">
+        <span className="text-dark card-link me-4">
           <i className="fab fa-github" /> {t('common:project.stars')}{" "}
           <span className="badge bg-dark">{star_count}</span>
         </span>
