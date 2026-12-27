@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import "./scss/custom.scss";
+import "./scss/icons.css";
 import "./i18n";
 import App from './App';
 import reportWebVitals from './reportWebVitals';
