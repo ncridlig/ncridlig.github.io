@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import i18n from './i18n';
 import App from './App';
 import enBlog from './i18n/locales/en/blog.json';
@@ -12,9 +12,11 @@ jest.mock('axios', () => ({
 }), { virtual: true });
 global.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
 
-// Order of the posts in the URLs: /blog/0 to /blog/6.
-const POSTS = ['polly', 'thesis', 'f1tenth', 'homeAssistant', 'drone', 'roscar', 'sacmi'];
-const LAST = POSTS.length - 1;
+// Order of the posts in the URLs: /blog/0 to /blog/7. Append only: addresses must not move.
+const POSTS = ['polly', 'thesis', 'f1tenth', 'homeAssistant', 'drone', 'roscar', 'sacmi', 'graduation'];
+// Order on the blog page and for Previous / Next: newest first.
+const DISPLAY = ['graduation', 'polly', 'thesis', 'f1tenth', 'homeAssistant', 'drone', 'roscar', 'sacmi'];
+const address = (key) => `/blog/${POSTS.indexOf(key)}`;
 
 const setBrowserLanguages = (languages) => {
   Object.defineProperty(window.navigator, 'languages', { value: languages, configurable: true });
@@ -89,21 +91,47 @@ test('language button switches a fr-FR browser to English on the first click, an
 });
 
 describe('blog posts', () => {
-  test('Next leads from the first post to the last, in URL order', async () => {
-    await open('/blog/0');
+  test('Next leads from the newest post to the oldest, in display order', async () => {
+    const last = DISPLAY.length - 1;
+    await open(address(DISPLAY[0]));
     expect(previous()).toBeNull();
-    for (let i = 0; i < LAST; i++) {
-      expect(title()).toBe(enBlog[POSTS[i]].title);
-      expect(next()).toHaveAttribute('href', `/blog/${i + 1}`);
+    for (let i = 0; i < last; i++) {
+      expect(title()).toBe(enBlog[DISPLAY[i]].title);
+      expect(next()).toHaveAttribute('href', address(DISPLAY[i + 1]));
       fireEvent.click(next());
     }
-    expect(window.location.pathname).toBe(`/blog/${LAST}`);
-    expect(title()).toBe(enBlog[POSTS[LAST]].title);
+    expect(window.location.pathname).toBe(address(DISPLAY[last]));
+    expect(title()).toBe(enBlog[DISPLAY[last]].title);
     expect(next()).toBeNull();
-    expect(previous()).toHaveAttribute('href', `/blog/${LAST - 1}`);
+    expect(previous()).toHaveAttribute('href', address(DISPLAY[last - 1]));
   });
 
-  test.each(['7', '-1', 'abc', '1.5'])('/blog/%s shows the not-found message', async (id) => {
+  test('existing posts keep their addresses, and the new one is appended', async () => {
+    expect(POSTS.slice(0, 7).map(address)).toEqual([0, 1, 2, 3, 4, 5, 6].map((i) => `/blog/${i}`));
+    for (const key of ['polly', 'sacmi', 'graduation']) {
+      await open(address(key));
+      expect(title()).toBe(enBlog[key].title);
+      cleanup();
+    }
+  });
+
+  test('the blog page lists the posts newest first, each linking to its own address', async () => {
+    await open('/blog');
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(DISPLAY.map((key) => enBlog[key].title));
+    const links = screen.getAllByRole('link', { name: /Read more/ }).map((a) => a.getAttribute('href'));
+    expect(links).toEqual(DISPLAY.map(address));
+  });
+
+  test('the graduation post links to the thesis hosted on the site and shows its three photos', async () => {
+    await open(address('graduation'));
+    expect(screen.getByRole('link', { name: /download the full thesis/ })).toHaveAttribute(
+      'href', '/cridlig_nicolasivan_thesis.pdf');
+    expect(screen.getAllByRole('img').map((img) => img.getAttribute('src'))).toEqual(
+      ['/graduation-defense.jpg', '/graduation-crown.jpg', '/graduation-bbq.jpg']);
+  });
+
+  test.each(['8', '-1', 'abc', '1.5'])('/blog/%s shows the not-found message', async (id) => {
     await open(`/blog/${id}`);
     expect(title()).toBe('404 - Page not found');
   });

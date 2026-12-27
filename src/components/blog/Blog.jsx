@@ -4,7 +4,7 @@ import { createBlogPosts } from "../../editable-stuff/blog";
 import { Link } from "react-router-dom";
 
 // Light versions of the card images, 100x100 on screen; the posts keep the originals.
-const THUMBNAILS = ["polly", "thesis-exemplar", "ubm", "homeassistant", "drone", "roscar", "sacmi"];
+const THUMBNAILS = ["graduation-defense", "polly", "thesis-exemplar", "ubm", "homeassistant", "drone", "roscar", "sacmi"];
 
 const thumbnailProps = (image) => {
   const name = image.replace(/^\//, "").replace(/\.\w+$/, "");
@@ -26,14 +26,15 @@ const Blog = () => {
           title={value.title}
           description={value.description}
           image={value.image}
-          index={index}
+          index={value.index}
+          eager={index < 3}
         />
       ))}
     </div>
   );
 };
 
-const BlogCard = ({ index, title, image, description }) => {
+const BlogCard = ({ index, eager, title, image, description }) => {
   const { t } = useTranslation();
 
   return (
@@ -46,7 +47,7 @@ const BlogCard = ({ index, title, image, description }) => {
             alt={title}
             width={100}
             height={100}
-            loading={index < 3 ? "eager" : "lazy"}
+            loading={eager ? "eager" : "lazy"}
             style={{ width: "100px", height: "100px", objectFit: "cover" }}
           />
         </div>

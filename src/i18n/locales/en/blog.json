@@ -151,5 +151,55 @@
       { "type": "paragraph", "text": "The thesis, dataset, and source code are all publicly available. The dataset — pose landmark sequences from 330 real gym videos — is released to help other researchers work on this problem. If you're interested in the details, the full thesis is linked on my portfolio." }
     ],
     "footer": "May 11, 2026"
+  },
+  "graduation": {
+    "title": "Graduating from UniBo with 110/110",
+    "image": "/graduation-defense.jpg",
+    "description": "A thesis defense, a laurel crown I made myself, and a barbecue with the friends who graduated with me...",
+    "footer": "December 27, 2026",
+    "content": [
+      {
+        "type": "heading",
+        "text": "110 out of 110"
+      },
+      {
+        "type": "paragraph",
+        "text": "On March 26, 2026, I defended my Master's thesis in Artificial Intelligence at the University of Bologna, and graduated with 110/110. The photo above was taken that day, in front of my title slide."
+      },
+      {
+        "type": "linkParagraph",
+        "text": "The thesis is titled \"Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video\". You can read it in full here: ",
+        "linkText": "download the full thesis (PDF)",
+        "linkUrl": "/cridlig_nicolasivan_thesis.pdf"
+      },
+      {
+        "type": "heading",
+        "text": "The Laurel Crown"
+      },
+      {
+        "type": "paragraph",
+        "text": "In Italy, a new graduate is crowned with a laurel wreath, the corona d'alloro. The tradition goes back to antiquity, when laurel was the plant of Apollo and a crown of it honored poets and victors. The Italian word for a degree, laurea, comes from that same laurel. On graduation day, right after the proclamation, someone close to you places the crown on your head."
+      },
+      {
+        "type": "paragraph",
+        "text": "My grandmother came to put the crown on mine. Most graduates buy theirs. I made my own, which makes it quite special to me."
+      },
+      {
+        "type": "image",
+        "url": "/graduation-crown.jpg"
+      },
+      {
+        "type": "heading",
+        "text": "Celebrating Together"
+      },
+      {
+        "type": "paragraph",
+        "text": "I did not graduate alone. This last photo celebrates all of my friends who graduated with me. We toasted to it together over a barbecue in the park."
+      },
+      {
+        "type": "image",
+        "url": "/graduation-bbq.jpg"
+      }
+    ]
   }
 }

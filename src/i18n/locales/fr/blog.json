@@ -151,5 +151,55 @@
       { "type": "paragraph", "text": "Le mémoire, le jeu de données et le code source sont tous disponibles publiquement. Le jeu de données — des séquences de points de repère de pose provenant de 330 vraies vidéos de salle de sport — est publié pour aider d'autres chercheurs à travailler sur ce problème. Si les détails vous intéressent, le mémoire complet est disponible sur mon portfolio." }
     ],
     "footer": "11 mai 2026"
+  },
+  "graduation": {
+    "title": "Diplômé de l'UniBo avec 110/110",
+    "image": "/graduation-defense.jpg",
+    "description": "Une soutenance, une couronne de laurier faite de mes mains, et un barbecue avec les amis diplômés en même temps que moi...",
+    "footer": "27 décembre 2026",
+    "content": [
+      {
+        "type": "heading",
+        "text": "110 sur 110"
+      },
+      {
+        "type": "paragraph",
+        "text": "Le 26 mars 2026, j'ai soutenu mon mémoire de Master en Intelligence Artificielle à l'Université de Bologne, et obtenu mon diplôme avec la note de 110/110. La photo ci-dessus a été prise ce jour-là, devant ma diapositive de titre."
+      },
+      {
+        "type": "linkParagraph",
+        "text": "Le mémoire s'intitule « Real-Time Exercise Recognition and Repetition Counting from Monocular Gym Video ». Vous pouvez le lire en entier ici : ",
+        "linkText": "télécharger le mémoire complet (PDF)",
+        "linkUrl": "/cridlig_nicolasivan_thesis.pdf"
+      },
+      {
+        "type": "heading",
+        "text": "La couronne de laurier"
+      },
+      {
+        "type": "paragraph",
+        "text": "En Italie, tout nouveau diplômé est coiffé d'une couronne de laurier, la corona d'alloro. La tradition remonte à l'Antiquité, où le laurier était la plante d'Apollon et où sa couronne honorait les poètes et les vainqueurs. Le mot italien pour le diplôme, laurea, vient de ce même laurier. Le jour de la remise du diplôme, juste après la proclamation, un proche vous pose la couronne sur la tête."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ma grand-mère est venue poser la couronne sur la mienne. La plupart des diplômés achètent la leur. J'ai fabriqué la mienne moi-même, ce qui la rend très spéciale à mes yeux."
+      },
+      {
+        "type": "image",
+        "url": "/graduation-crown.jpg"
+      },
+      {
+        "type": "heading",
+        "text": "Fêter ensemble"
+      },
+      {
+        "type": "paragraph",
+        "text": "Je n'ai pas été diplômé seul. Cette dernière photo célèbre tous mes amis diplômés en même temps que moi. Nous avons trinqué ensemble autour d'un barbecue au parc."
+      },
+      {
+        "type": "image",
+        "url": "/graduation-bbq.jpg"
+      }
+    ]
   }
 }
