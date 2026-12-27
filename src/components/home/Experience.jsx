@@ -12,6 +12,7 @@ const Experience = () => {
   const experiences = translated.map((item, i) => ({
     ...item,
     companylogo: experiencesConfig.data[i]?.companylogo,
+    logoWidth: experiencesConfig.data[i]?.logoWidth,
   }));
 
   return (

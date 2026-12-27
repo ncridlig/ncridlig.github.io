@@ -43,8 +43,11 @@ const mainBody = {
 const about = {
   show: true,
   heading: "About Me",
-  imageLink: require("../editable-stuff/nicolascridlig.png"),
+  imageLink: require("../editable-stuff/nicolascridlig.webp"),
   imageSize: 375,
+  // Intrinsic size of the file above: reserves its space before it loads.
+  imageWidth: 372,
+  imageHeight: 375,
   message:
     "My name is Nicolas Ivan Cridlig. I graduated in March 2026 from the University of Bologna with a Master's degree in Artificial Intelligence, and in 2023 from UC San Diego with a Bachelor's in Electrical Engineering. One of my passions is to speak all the Romance Languages.",
   resume: process.env.PUBLIC_URL + "/nicolascridligcv.pdf",
@@ -72,12 +75,12 @@ const leadership = {
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae auctor eu augue ut lectus arcu bibendum at varius. Libero justo laoreet sit amet cursus sit amet. Imperdiet dui accumsan sit amet nulla facilisi morbi. At auctor urna nunc id. Iaculis urna id volutpat lacus laoreet non curabitur gravida. Et magnis dis parturient montes nascetur ridiculus mus mauris. In nisl nisi scelerisque eu ultrices vitae auctor. Mattis nunc sed blandit libero volutpat sed cras ornare. Pulvinar neque laoreet suspendisse interdum consectetur libero.",
   images: [
     { 
-      img: require("../editable-stuff/nicolascridlig.png"), 
+      img: require("../editable-stuff/nicolascridlig.webp"), 
       label: "First slide label", 
       paragraph: "Nulla vitae elit libero, a pharetra augue mollis interdum." 
     },
     { 
-      img: require("../editable-stuff/nicolascridlig.png"), 
+      img: require("../editable-stuff/nicolascridlig.webp"), 
       label: "Second slide label", 
       paragraph: "Nulla vitae elit libero, a pharetra augue mollis interdum." 
     },
@@ -116,42 +119,50 @@ const experiences = {
   data: [
     {
       role: 'Innovative Sport Coach at Sana Health and Fitness',
-      companylogo: require('../assets/img/sana.png'),
+      companylogo: require('../assets/img/sana.webp'),
+      logoWidth: 237,
       date: 'December 2024 – June 2025',
     },
     {
       role: 'Driverless AI Division Manager at UniBo Motorsport',
-      companylogo: require('../assets/img/ubm.png'),
+      companylogo: require('../assets/img/ubm.webp'),
+      logoWidth: 80,
       date: 'January 2021 – April 2021',
     },
     {
       role: 'Data Scientist at Scripps Machine Listening Lab',
-      companylogo: require('../assets/img/smll.png'),
+      companylogo: require('../assets/img/smll.webp'),
+      logoWidth: 215,
       date: 'January 2021 – April 2021',
     },
     {
       role: 'IT Supervisor at Scripps Institute of Oceanography',
-      companylogo: require('../assets/img/sio.png'),
+      companylogo: require('../assets/img/sio.webp'),
+      logoWidth: 435,
       date: 'October 2019 – December 2022',
     },
     {
       role: 'Marketing VP at Interfraternity Council',
-      companylogo: require('../assets/img/ifc.png'),
+      companylogo: require('../assets/img/ifc.webp'),
+      logoWidth: 80,
       date: 'January 2021 – January 2022',
     },
     {
       role: 'Instructional Assistant at Jacobs School of Engineering',
-      companylogo: require('../assets/img/ucsd.png'),
+      companylogo: require('../assets/img/ucsd.webp'),
+      logoWidth: 342,
       date: 'January 2021 – April 2021',
     },
     {
       role: 'Fiesta Island Camp Counselor at Boy Scouts of America',
-      companylogo: require('../assets/img/bsa.png'),
+      companylogo: require('../assets/img/bsa.webp'),
+      logoWidth: 70,
       date: 'July 2019 – August 2019',
     },
     {
       role: 'Makers Club President at San Diego High School',
-      companylogo: require('../assets/img/sdhs.png'),
+      companylogo: require('../assets/img/sdhs.webp'),
+      logoWidth: 90,
       date: 'October 2017 – June 2019',
     },
   ]
