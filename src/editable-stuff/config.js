@@ -136,7 +136,7 @@ const experiences = {
       date: 'January 2021 – April 2021',
     },
     {
-      role: 'IT Supervisor at Scripps Institute of Oceanography',
+      role: 'IT Supervisor at Scripps Institution of Oceanography',
       companylogo: require('../assets/img/sio.webp'),
       logoWidth: 435,
       date: 'October 2019 – December 2022',
