@@ -27,10 +27,9 @@ npm start
 
 ```bash
 npm run build
-npm run deploy
 ```
 
-The `main` branch is the deployed site. Development happens on feature branches merged to `main`.
+Every push to `main` is built and published by GitHub Actions (`.github/workflows/deploy.yml`). Development happens on feature branches merged to `main`.
 
 ## CV compilation
 

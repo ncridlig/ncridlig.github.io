@@ -16,26 +16,12 @@
      "homepage": "https://<your-username>.github.io"
    ```
 
-7. Now, create a new empty repository named \<your-username>.github.io and leave it there.
-8. Now you need to go to [pages.js](../pages.js#L3)
-   There you must change the 3rd line. As it the the url of your empty repository:
+7. In your repository, named \<your-username>.github.io, open Settings > Pages and choose "GitHub Actions" as the source.
+8. Push to `main`: the workflow [deploy.yml](../.github/workflows/deploy.yml) builds and publishes the website.
+9. Congrats your site is up and running. To see it live, visit:
 
-   ```js
-   const repoURL =
-     "https://github.com/<your-username>/<your-username>.github.io.git";
+   ```https
+     https://<your-username>.github.io
    ```
-
-9. To deploy website, run:
-
-   ```bash
-    npm run build
-    npm run custom-deploy
-   ```
-
-10. Congrats your site is up and running. To see it live, visit:
-
-    ```https
-      https://<your-username>.github.io
-    ```
 
 Facing issues? Feel free to contact at hashirshoaeb@gmail.com.
