@@ -6,14 +6,14 @@
     "content": [
       { "type": "heading", "text": "Growing Interest in AI" },
       { "type": "paragraph", "text": "I first came to Bologna in Fall 2021 as an international student visiting from San Diego. My studies were in Electrical Engineering. However, at UniBo, I sat in the class Artificial Intelligence in Industry. This class convinced me to pivot to AI. I vividly remember the tour of SACMI (Società Anonima Cooperativa Meccanici Imola) as proof that AI was capable of automating complex tasks with superhuman precision. I did not know the company beforehand, SACMI are based in Imola in Italy, and specialize in manufacturing and packaging." },
-      { "type": "paragraph", "text": "The SACMI factory tour was organized in a presentation then guided demonstrations. We were shown a ceramic defect inspection robot, which could pick up toilets, sinks, or other complex ceramic objects and rotate them while inspecting the surface for cracks or bad glazing. Its benefit over humans was not suffering from eye strain, maintaining focus, and being capable of working around the clock. We also went to a room which bottled soda cans. The machine used computer vision to inspect bottles where the bottle cap seal was poorly formed and discard them, at speeds so fast we could only see a blur. As you can hear in the video, I was very impressed. SACMI and AI in Industry convinced me that AI was rapidly developing and could use my skills to their full potential." },
+      { "type": "paragraph", "text": "The SACMI factory tour was organized in a presentation then guided demonstrations. We were shown a ceramic defect inspection robot, which could pick up toilets, sinks, or other complex ceramic objects and rotate them while inspecting the surface for cracks or bad glazing. Its benefit over humans was not suffering from eye strain, maintaining focus, and being capable of working around the clock. We also went to a room which bottled soda bottles. The machine used computer vision to inspect bottles where the bottle cap seal was poorly formed and discard them, at speeds so fast we could only see a blur. As you can hear in the video, I was very impressed. SACMI and AI in Industry convinced me that AI was rapidly developing and could use my skills to their full potential." },
       { "type": "paragraph", "text": "After the visit, SACMI was kind enough to create a video of the day. Check it out here:" },
       { "type": "video", "url": "https://www.youtube.com/embed/9pB7XvaKaRM?si=kkqhAbYfsjqrXvJI" }
     ],
     "footer": "October 14, 2024"
   },
   "roscar": {
-    "title": "Open CV Autonomous Vehicle",
+    "title": "OpenCV Autonomous Vehicle",
     "description": "Learning is better in a group...",
     "image": "/roscar.jpg",
     "content": [

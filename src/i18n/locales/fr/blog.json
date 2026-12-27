@@ -6,14 +6,14 @@
     "content": [
       { "type": "heading", "text": "Un Intérêt Grandissant pour l'IA" },
       { "type": "paragraph", "text": "Je suis arrivé à Bologne à l'automne 2021 en tant qu'étudiant international venu de San Diego. Mes études étaient en Génie Électrique. Cependant, à UniBo, j'ai suivi le cours Intelligence Artificielle dans l'Industrie. Ce cours m'a convaincu de me réorienter vers l'IA. Je me souviens très bien de la visite de SACMI (Società Anonima Cooperativa Meccanici Imola) comme preuve que l'IA était capable d'automatiser des tâches complexes avec une précision surhumaine. Je ne connaissais pas l'entreprise auparavant, SACMI est basée à Imola en Italie et se spécialise dans la fabrication et l'emballage." },
-      { "type": "paragraph", "text": "La visite de l'usine SACMI était organisée en une présentation puis des démonstrations guidées. On nous a montré un robot d'inspection de défauts céramiques, capable de saisir des toilettes, des éviers ou d'autres objets céramiques complexes et de les faire tourner tout en inspectant la surface pour détecter les fissures ou les défauts d'émaillage. Son avantage sur les humains était de ne pas souffrir de fatigue oculaire, de maintenir sa concentration et de pouvoir fonctionner 24 heures sur 24. Nous sommes également allés dans une salle qui embouteillait des canettes de soda. La machine utilisait la vision par ordinateur pour inspecter les bouteilles dont le joint de capsule était mal formé et les écarter, à des vitesses si rapides que nous ne voyions qu'un flou. Comme vous pouvez l'entendre dans la vidéo, j'étais très impressionné. SACMI et l'IA dans l'Industrie m'ont convaincu que l'IA se développait rapidement et pouvait utiliser mes compétences à leur plein potentiel." },
+      { "type": "paragraph", "text": "La visite de l'usine SACMI était organisée en une présentation puis des démonstrations guidées. On nous a montré un robot d'inspection de défauts céramiques, capable de saisir des toilettes, des éviers ou d'autres objets céramiques complexes et de les faire tourner tout en inspectant la surface pour détecter les fissures ou les défauts d'émaillage. Son avantage sur les humains était de ne pas souffrir de fatigue oculaire, de maintenir sa concentration et de pouvoir fonctionner 24 heures sur 24. Nous sommes également allés dans une salle qui mettait du soda en bouteilles. La machine utilisait la vision par ordinateur pour inspecter les bouteilles dont le joint de capsule était mal formé et les écarter, à des vitesses si rapides que nous ne voyions qu'un flou. Comme vous pouvez l'entendre dans la vidéo, j'étais très impressionné. SACMI et l'IA dans l'Industrie m'ont convaincu que l'IA se développait rapidement et pouvait utiliser mes compétences à leur plein potentiel." },
       { "type": "paragraph", "text": "Après la visite, SACMI a eu la gentillesse de créer une vidéo de la journée. Regardez-la ici :" },
       { "type": "video", "url": "https://www.youtube.com/embed/9pB7XvaKaRM?si=kkqhAbYfsjqrXvJI" }
     ],
     "footer": "14 octobre 2024"
   },
   "roscar": {
-    "title": "Véhicule Autonome avec Open CV",
+    "title": "Véhicule Autonome avec OpenCV",
     "description": "Apprendre, c'est mieux en groupe...",
     "image": "/roscar.jpg",
     "content": [
@@ -133,7 +133,7 @@
   },
   "thesis": {
     "title": "Mon Mémoire de Master : L'IA Qui Vous Regarde Vous Entraîner",
-    "description": "Créer un système de reconnaissance d'exercices en temps réel à partir des caméras de sécurité existantes...",
+    "description": "Créer un système de reconnaissance d'exercices en temps réel à partir des caméras de sécurité existantes de salles de sport...",
     "image": "/thesis-exemplar.jpg",
     "content": [
       { "type": "heading", "text": "Le Problème" },
@@ -148,7 +148,7 @@
       { "type": "paragraph", "text": "La plus grande leçon : la qualité des données l'emporte sur la complexité du modèle. Nous avons passé des semaines à chercher des améliorations architecturales qui rapportaient des fractions de pourcent, alors que le nettoyage des extractions bruitées d'angles articulaires et la correction d'un bug subtil de moyenne d'images nous ont donné un bond de 4 % du jour au lendemain. Une leçon liée : la précision hors ligne est un mauvais indicateur de la performance réelle. Le TCN a obtenu 95,8 % sur un ensemble de test isolé, mais en vidéo de salle continue — où le modèle doit détecter quand un exercice commence et se termine, pas seulement classifier des extraits pré-segmentés — le taux de détection est tombé à 72,8 %. Cet écart entre le laboratoire et le terrain est là où se trouve le vrai travail." },
       { "type": "paragraph", "text": "La découverte la plus frappante est venue d'une expérience à deux caméras. J'ai enregistré la même séance simultanément sous deux angles : une vue en plongée de trois-quarts (placement typique des caméras de sécurité) et une vue frontale à niveau. Le taux de détection est passé de 70 % à 40 %. Même personne, même séance, mêmes modèles — juste un angle de caméra différent. Si vous construisez des systèmes de vision pour le monde réel, le placement de la caméra n'est pas un détail, c'est le facteur dominant." },
       { "type": "paragraph", "text": "J'ai aussi appris que construire un produit est fondamentalement différent d'entraîner un modèle. Le pipeline d'inférence nécessitait trois threads avec des files d'attente bornées pour éviter les blocages. La boîte englobante de RepNet dérivait avec le temps et a dû être stabilisée. L'exécution sur le backend MPS d'un Mac était plus rapide que le CPU mais introduisait des différences numériques subtiles par rapport à CUDA. Le passthrough GPU de Docker s'est cassé d'une manière qui a pris trois jours à diagnostiquer. Rien de tout cela n'apparaît dans le tableau des résultats d'un article de recherche, mais cela détermine si un système fonctionne réellement." },
-      { "type": "paragraph", "text": "Le mémoire, le jeu de données et le code source sont tous disponibles publiquement. Le jeu de données — des séquences de points de repère de pose provenant de 330 vraies vidéos de salle de sport — est publié pour aider d'autres chercheurs à travailler sur ce problème. Si les détails vous intéressent, le mémoire complet est lié sur mon portfolio." }
+      { "type": "paragraph", "text": "Le mémoire, le jeu de données et le code source sont tous disponibles publiquement. Le jeu de données — des séquences de points de repère de pose provenant de 330 vraies vidéos de salle de sport — est publié pour aider d'autres chercheurs à travailler sur ce problème. Si les détails vous intéressent, le mémoire complet est disponible sur mon portfolio." }
     ],
     "footer": "11 mai 2026"
   }
