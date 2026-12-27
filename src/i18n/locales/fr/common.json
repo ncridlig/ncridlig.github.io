@@ -4,7 +4,8 @@
     "experiences": "Expériences",
     "projects": "Projets",
     "skills": "Compétences",
-    "blog": "Blog"
+    "blog": "Blog",
+    "switchLanguage": "EN: switch to English"
   },
   "hero": {
     "moreAboutMe": "En savoir plus",
@@ -13,7 +14,7 @@
   "about": {
     "curriculumVitae": "Curriculum Vitae (EN)",
     "cvFrancais": "Curriculum Vitae (FR)",
-    "resumeAria": "CV/Resumé",
+    "resumeAria": "CV",
     "cvFrancaisAria": "CV Français"
   },
   "project": {
