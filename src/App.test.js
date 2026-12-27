@@ -35,7 +35,8 @@ const visit = async (url, { languages = ['en'], stored } = {}) => {
 const open = async (url, options) => {
   await visit(url, options);
   render(<App />);
-  await screen.findAllByRole('heading', { level: 1 });
+  // Any level: /blog has no h1 once its card titles are h3.
+  await screen.findAllByRole('heading');
 };
 
 const next = () => screen.queryByRole('link', { name: /Next|Suivant/ });
