@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { createBlogPost } from "../../editable-stuff/blog";
-
-const POST_COUNT = 4;
+import { createBlogPost, POST_COUNT } from "../../editable-stuff/blog";
 
 const BlogPost = () => {
   const { t } = useTranslation();

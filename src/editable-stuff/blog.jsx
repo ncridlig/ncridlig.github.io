@@ -36,15 +36,17 @@ function buildPost(key, t) {
     }
   }
 
-  post.addFooter(nextId(), data.footer);
+  post.addFooter(nextId(), data.footer, t("common:blog.writtenOn"));
   return post;
 }
+
+export const POST_COUNT = POST_KEYS.length;
 
 export function createBlogPosts(t) {
   return POST_KEYS.map((key) => buildPost(key, t));
 }
 
 export function createBlogPost(index, t) {
-  if (index < 0 || index >= POST_KEYS.length) return null;
+  if (!Number.isInteger(index) || index < 0 || index >= POST_KEYS.length) return null;
   return buildPost(POST_KEYS[index], t);
 }
