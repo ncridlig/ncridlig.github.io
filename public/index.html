@@ -2,28 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- CSP, production only (the dev server injects inline styles). A new embed, API or image host must be added here. -->
+    <% if (process.env.NODE_ENV === 'production') { %>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; frame-src https://www.youtube.com https://*.youtube.com https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <% } %>
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      href="https://use.fontawesome.com/releases/v5.4.1/css/all.css"
-      rel="stylesheet"
-    />
-
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="My name is Nicolas Ivan Cridlig. I graduated in March 2026 from the University of Bologna with a Master's in Artificial Intelligence, and in 2023 from UC San Diego with a Bachelor's in Electrical Engineering. One of my passions is to speak all the Romance Languages."
     />
-    <link rel="apple-touch-icon" href="logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Nicolas Cridlig — AI Engineer" />
     <meta property="og:description" content="Master's in AI from University of Bologna. Led autonomous racing AI. Built production CV. Trained whale classifiers at Scripps." />
-    <meta property="og:image" content="%PUBLIC_URL%/social-image.png" />
+    <meta property="og:image" content="https://ncridlig.github.io/social-image.png" />
     <meta property="og:url" content="https://ncridlig.github.io" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="%PUBLIC_URL%/social-image.png" />
+    <meta name="twitter:image" content="https://ncridlig.github.io/social-image.png" />
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.
